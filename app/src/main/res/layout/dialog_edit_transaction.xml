@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/bottom_menu_bg">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Editar Transação"
+        android:textColor="@color/white"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="18dp" />
+
+    <!-- Campo de Valor -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Valor:"
+        android:textColor="#929292"
+        android:textSize="14sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/etEditValor"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="@drawable/edit_text_bg"
+        android:hint="Digite o valor"
+        android:textColor="@color/white"
+        android:textColorHint="#666666"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:inputType="text"
+        android:digits="0123456789,"
+        android:layout_marginBottom="15dp" />
+
+    <!-- Spinner de Categoria -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Categoria:"
+        android:textColor="#929292"
+        android:textSize="14sp"
+        android:layout_marginBottom="5dp" />
+
+    <Spinner
+        android:id="@+id/spinnerEditCategoria"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="@drawable/spinner_bg"
+        android:layout_marginBottom="15dp" />
+
+    <!-- Radio Group: Receita/Despesa -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tipo:"
+        android:textColor="#929292"
+        android:textSize="14sp"
+        android:layout_marginBottom="10dp" />
+
+    <RadioGroup
+        android:id="@+id/rgEditTipoTransacao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="15dp">
+
+        <RadioButton
+            android:id="@+id/rbEditReceita"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Receita"
+            android:textColor="@color/white" />
+
+        <RadioButton
+            android:id="@+id/rbEditDespesa"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Despesa"
+            android:textColor="@color/white" />
+
+    </RadioGroup>
+
+    <!-- Campo de Data -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Data:"
+        android:textColor="#929292"
+        android:textSize="14sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/etEditData"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="@drawable/edit_text_bg"
+        android:hint="Selecione a data"
+        android:textColor="@color/white"
+        android:textColorHint="#666666"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:focusable="false"
+        android:clickable="true"
+        android:layout_marginBottom="15dp" />
+
+    <!-- Campo de Observação -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Observação:"
+        android:textColor="#929292"
+        android:textSize="14sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/etEditObservacao"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:background="@drawable/edit_text_bg"
+        android:hint="Adicione uma nota (opcional)"
+        android:textColor="@color/white"
+        android:textColorHint="#666666"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:paddingTop="10dp"
+        android:gravity="top"
+        android:inputType="textMultiLine"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Botões de Ação -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:weightSum="2">
+
+        <Button
+            android:id="@+id/btnEditSalvar"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="Salvar"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/btn_adicionar"
+            android:elevation="2dp" />
+
+        <Button
+            android:id="@+id/btnEditCancelar"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Cancelar"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/btn_voltar"
+            android:elevation="2dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

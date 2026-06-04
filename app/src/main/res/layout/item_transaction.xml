@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+
+    <ImageView
+        android:id="@+id/ivDot"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/circle_green"
+        android:contentDescription="dot" />
+
+    <TextView
+        android:id="@+id/tvTransactionTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Eletrônicos"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:layout_marginStart="12dp" />
+
+    <TextView
+        android:id="@+id/tvTransactionValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="R$ 450,00"
+        android:textColor="@color/despesas_red"
+        android:textSize="14sp" />
+
+</LinearLayout>

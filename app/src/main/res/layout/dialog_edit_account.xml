@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/bottom_menu_bg">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Editar Dados da Conta"
+        android:textColor="@color/white"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="18dp" />
+
+    <!-- Campo de Nome -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nome:"
+        android:textColor="#929292"
+        android:textSize="14sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/etEditNome"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="@drawable/edit_text_bg"
+        android:hint="Digite seu nome"
+        android:textColor="@color/white"
+        android:textColorHint="#666666"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:inputType="textPersonName"
+        android:layout_marginBottom="15dp" />
+
+    <!-- Campo de Email -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Email:"
+        android:textColor="#929292"
+        android:textSize="14sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/etEditEmail"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="@drawable/edit_text_bg"
+        android:hint="Digite seu email"
+        android:textColor="@color/white"
+        android:textColorHint="#666666"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:inputType="textEmailAddress"
+        android:layout_marginBottom="15dp" />
+
+    <!-- Campo de Senha (opcional) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nova Senha (deixe vazio para não alterar):"
+        android:textColor="#929292"
+        android:textSize="14sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/etEditSenha"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="@drawable/edit_text_bg"
+        android:hint="Digite a nova senha"
+        android:textColor="@color/white"
+        android:textColorHint="#666666"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:inputType="textPassword"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Botões de Ação -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:weightSum="2">
+
+        <Button
+            android:id="@+id/btnSalvarConta"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="Salvar"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/btn_adicionar"
+            android:elevation="2dp" />
+
+        <Button
+            android:id="@+id/btnCancelarConta"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Cancelar"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/btn_voltar"
+            android:elevation="2dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

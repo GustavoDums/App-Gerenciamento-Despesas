@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.home.HomeFragment">
+
+    <TextView
+        android:id="@+id/headerMenu"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <ScrollView
+        android:id="@+id/scrollMenu"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/background_dark"
+        app:layout_constraintTop_toBottomOf="@+id/headerMenu"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/saldoView"
+                android:layout_width="match_parent"
+                android:layout_height="280dp"
+                android:orientation="horizontal"
+                android:padding="@dimen/padding_standard"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/rounded_bottom_bg">
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <!-- Avatar e mensagem de boas-vindas -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginStart="2dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <View
+                            android:id="@+id/avatarButton"
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:background="@drawable/avatar"
+                            android:clickable="true"
+                            android:focusable="true" />
+
+                        <TextView
+                            android:id="@+id/tvWelcome"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="Bem vindo"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="14dp"/>
+                    </LinearLayout>
+
+                    <!-- Spinner de seleção de mês -->
+                    <Spinner
+                        android:id="@+id/spinnerMes"
+                        android:layout_width="110dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="50dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/spinner_bg"
+                        android:dropDownWidth="130dp"
+                        android:popupBackground="#21222A" />
+
+                    <!-- Label "Saldo total" acima do valor -->
+                    <TextView
+                        android:id="@+id/tvLabelSaldo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Saldo total"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:layout_gravity="top|center"
+                        android:layout_marginTop="90dp" />
+
+                    <!-- Saldo central -->
+
+                    <!-- Barra inferior com Receitas (esq) e Despesas (dir) -->
+                    <TextView
+                        android:id="@+id/tvSaldo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="R$ 0,00"
+                        android:textColor="@color/white"
+                        android:textSize="32sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="20dp"
+                        android:gravity="center"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="20sp"
+                        android:autoSizeMaxTextSize="32sp"
+                        android:autoSizeStepGranularity="1sp"
+                        android:maxLines="1"/>
+
+                    <LinearLayout
+                        android:id="@+id/saldoBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/saldo_bar_height"
+                        android:layout_gravity="bottom|center"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginEnd="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="@dimen/saldo_bar_padding"
+                        android:background="@drawable/rounded_bg">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageView
+                                android:layout_width="43dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/seta_cima"
+                                android:contentDescription="seta_para_cima" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginStart="2dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Receitas"
+                                    android:textColor="@color/white"
+                                    android:textSize="15dp" />
+
+                                <TextView
+                                    android:id="@+id/tvRecebimentos"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="R$ 0,00"
+                                    android:textColor="@color/recebimentos_green"
+                                    android:textSize="20dp"
+                                    android:maxWidth="150dp"
+                                    android:autoSizeTextType="uniform"
+                                    android:autoSizeMinTextSize="12sp"
+                                    android:autoSizeMaxTextSize="20sp"
+                                    android:autoSizeStepGranularity="1sp"
+                                    android:maxLines="1" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical|end">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="43dp"
+                                android:background="@drawable/seta_baixo"
+                                android:contentDescription="seta_para_baixo"/>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginStart="2dp"
+                                android:gravity="end">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Despesas"
+                                    android:textColor="@color/white"
+                                    android:textSize="15dp" />
+
+                                <TextView
+                                    android:id="@+id/tvDespesas"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="R$ 0,00"
+                                    android:textColor="@color/despesas_red"
+                                    android:textSize="20dp"
+                                    android:maxWidth="150dp"
+                                    android:autoSizeTextType="uniform"
+                                    android:autoSizeMinTextSize="12sp"
+                                    android:autoSizeMaxTextSize="20sp"
+                                    android:autoSizeStepGranularity="1sp"
+                                    android:maxLines="1" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </FrameLayout>
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="50dp">
+
+                <TextView
+                    android:id="@+id/graphicsTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Despesas por categoria"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#929292"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="0dp" />
+
+                <LinearLayout
+                    android:id="@+id/graphicsView"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginHorizontal="15dp"
+                    android:layout_marginTop="30dp"
+                    android:orientation="horizontal"
+                    android:padding="25dp"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/rounded_bg">
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <com.github.mikephil.charting.charts.PieChart
+                            android:id="@+id/pieChart"
+                            android:layout_width="145dp"
+                            android:layout_height="145dp"
+                            android:layout_marginTop="5dp"/>
+
+                    </FrameLayout>
+
+                    <!-- Lista de categorias (right) com scroll -->
+                    <ScrollView
+                        android:id="@+id/categoriesScrollView"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:paddingStart="1dp"
+                        android:fillViewport="false">
+
+                        <LinearLayout
+                            android:id="@+id/categoriesContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp">
+
+                            <!-- As categorias serão adicionadas dinamicamente aqui -->
+
+                        </LinearLayout>
+
+                    </ScrollView>
+
+                </LinearLayout>
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="50dp">
+
+                <TextView
+                    android:id="@+id/despesasTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Despesas e receitas"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#929292"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="0dp" />
+
+                <LinearLayout
+                    android:id="@+id/transactionsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="15dp"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginBottom="80dp"
+                    android:orientation="vertical" />
+
+            </FrameLayout>
+
+            <!-- Template removido - será criado dinamicamente -->
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Painel de adição de transação (inicialmente oculto) -->
+    <FrameLayout
+        android:id="@+id/panelContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#00000000"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/headerMenu"
+        app:layout_constraintBottom_toTopOf="@+id/bottomMenu"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Overlay escuro (quando o painel está aberto) - fica abaixo do painel para permitir interações nos inputs -->
+        <View
+            android:id="@+id/overlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#80000000"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/panelAddTransaction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1a1b22"
+            android:padding="20dp"
+            android:layout_gravity="bottom"
+            android:visibility="gone">
+
+            <!-- Título do painel -->
+            <TextView
+                android:id="@+id/tvPanelTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Adicionar receita/despesa"
+                android:textColor="@color/white"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Campo de Valor -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Valor:"
+                android:textColor="#929292"
+                android:textSize="14sp"
+                android:layout_marginBottom="5dp" />
+
+            <EditText
+                android:id="@+id/etValor"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:background="@drawable/edit_text_bg"
+                android:hint="Digite o valor (ex: 1500,50)"
+                android:textColor="@color/white"
+                android:textColorHint="#666666"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:inputType="numberDecimal"
+                android:digits="0123456789,"
+                android:layout_marginBottom="15dp" />
+
+            <!-- Spinner de Categoria -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Categoria:"
+                android:textColor="#929292"
+                android:textSize="14sp"
+                android:layout_marginBottom="5dp" />
+
+            <Spinner
+                android:id="@+id/spinnerCategoria"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:background="@drawable/spinner_bg"
+                android:layout_marginBottom="15dp" />
+
+            <!-- Radio Group: Receita/Despesa -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Despesa ou receita?"
+                android:textColor="#929292"
+                android:textSize="14sp"
+                android:layout_marginBottom="10dp" />
+
+            <RadioGroup
+                android:id="@+id/rgTipoTransacao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="15dp">
+
+                <RadioButton
+                    android:id="@+id/rbReceita"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Receita"
+                    android:textColor="@color/white"
+                    android:checked="false" />
+
+                <RadioButton
+                    android:id="@+id/rbDespesa"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Despesa"
+                    android:textColor="@color/white"
+                    android:checked="true" />
+
+            </RadioGroup>
+
+            <!-- Campo de Data -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Data:"
+                android:textColor="#929292"
+                android:textSize="14sp"
+                android:layout_marginBottom="5dp" />
+
+            <EditText
+                android:id="@+id/etData"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:background="@drawable/edit_text_bg"
+                android:hint="Selecione a data"
+                android:textColor="@color/white"
+                android:textColorHint="#666666"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:inputType="date"
+                android:layout_marginBottom="15dp" />
+
+            <!-- Campo de Observação -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Observação:"
+                android:textColor="#929292"
+                android:textSize="14sp"
+                android:layout_marginBottom="5dp" />
+
+            <EditText
+                android:id="@+id/etObservacao"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:background="@drawable/edit_text_bg"
+                android:hint="Adicione uma nota (opcional)"
+                android:textColor="@color/white"
+                android:textColorHint="#666666"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:paddingTop="10dp"
+                android:gravity="top"
+                android:inputType="textMultiLine"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Botões de Ação -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:spacing="10dp">
+
+                <Button
+                    android:id="@+id/btnAdicionar"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="Adicionar"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:background="@drawable/btn_adicionar"
+                    android:layout_marginEnd="10dp" />
+
+                <Button
+                    android:id="@+id/btnVoltar"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="Voltar"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:background="@drawable/btn_voltar" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- overlayView foi movido para cima, antes do painel, para que o painel receba toques corretamente -->
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomMenu"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:background="#21222A"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <FrameLayout
+            android:id="@+id/fabButton"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <View
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/blue_ball"
+                android:layout_gravity="center" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
